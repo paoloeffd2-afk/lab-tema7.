@@ -1,17 +1,24 @@
+"""Cálculo de áreas de figuras geométricas (versión refactorizada)."""
 import math
 
 
-def area(tipo, a, b=0):
-    if tipo == "circulo":
-        return 3.14159 * a * a
-    elif tipo == "rectangulo":
-        return a * b
-    elif tipo == "triangulo":
-        return a * b / 2
-    else:
-        return None
+def area_circulo(radio):
+    return math.pi * radio ** 2
 
 
-print(area("circulo", 5))
-print(area("rectangulo", 4, 6))
-print(area("triangulo", 3, 8))
+def area_rectangulo(base, altura):
+    return base * altura
+
+
+def area_triangulo(base, altura):
+    return base * altura / 2
+
+
+def main():
+    print(f"Área del círculo: {area_circulo(5):.2f}")
+    print(f"Área del rectángulo: {area_rectangulo(4, 6):.2f}")
+    print(f"Área del triángulo: {area_triangulo(3, 8):.2f}")
+
+
+if __name__ == "__main__":
+    main()
